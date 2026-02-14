@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For **** ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  .lock-screen, .card {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 650px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  }
+
+  input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1em;
+    margin-top: 10px;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+  }
+
+  h1 {
+    font-size: 2.4em;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 1.15em;
+    line-height: 1.6;
+  }
+
+  /* Animated hint */
+  .hint {
+    font-size: 1em;
+    opacity: 0.85;
+    animation: softPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes softPulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: float 6s infinite ease-in;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) scale(0.8);
+      opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+      transform: translateY(-10vh) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  iframe {
+    margin-top: 25px;
+    border-radius: 12px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Lock Screen -->
+<div class="lock-screen" id="lock">
+  <h1>💖 *** Last Thing 💖</h1>
+  <p class="hint">***** the month we found love 💞</p>
+  <input type="password" id="password" placeholder="Password">
+  <br>
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- Valentine Card -->
+<div class="card" id="card" style="display:none;">
+  <h1>Happy Valentine’s Day, Ruth ❤️</h1>
+  <p>
+    Even after ********** we’ve been through, my heart still ***** where it belongs—with you.
+    You’** *** just my girlfriend, you’re ** choice, my comfort, and the person I want ** **** with.
+    <br><br>
+    I know we had a fight, *** I hate that it caused distance between us. But I love *** enough to
+    listen, to change, *** ** fight <b>for us</b>, not against you.
+    <br><br>
+    Loving you ** deeper **** disagreements, ******** **** pride, and real ****** to **** choosing you—
+    today, tomorrow, and always.
+    <br><br>
+    I choose you, Ruth Foster. Happy Valentine’s Day, my love 💕
+  </p>
+
+  <!-- Spotify Embed -->
+  <iframe
+    src="https://open.spotify.com/embed/track/0tgVpDi06FyKpA1z0VMD4v"
+    width="100%"
+    height="152"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+
+  <p style="margin-top:15px;">Press play **** you’re ready ❤️</p>
+</div>
+
+<script>
+  function unlock() {
+    const pwd = document.getElementById("password").value.toLowerCase();
+    if (pwd === "november") {
+      document.getElementById("lock").style.display = "none";
+      document.getElementById("card").style.display = "block";
+      createHearts();
+    } else {
+      alert("Wrong password 💔 Try again.");
+    }
+  }
+
+  function createHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  }
+</script>
+
+
+<div style="color: red">Word to HTML trial - please <a href="https://wordtohtml.net/site/payment">Go PRO</a> to get whole HTML.</div>
+</body>
